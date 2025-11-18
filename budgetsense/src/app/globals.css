@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+@theme {
+  /* Light Mode - BudgetSense Brand Colors */
+  --color-background: #fff4ef;
+  --color-foreground: #2f2c2e;
+
+  /* Supporting colors for light mode */
+  --color-card: #fff4ef;
+  --color-card-foreground: #2f2c2e;
+  --color-popover: #fff4ef;
+  --color-popover-foreground: #2f2c2e;
+  --color-primary: #0a7ea4;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #f0e8e0;
+  --color-secondary-foreground: #2f2c2e;
+  --color-muted: #f0e8e0;
+  --color-muted-foreground: #6b6466;
+  --color-accent: #f0e8e0;
+  --color-accent-foreground: #2f2c2e;
+  --color-destructive: #dc2626;
+  --color-destructive-foreground: #ffffff;
+  --color-border: #e5d5c9;
+  --color-input: #e5d5c9;
+  --color-ring: #0a7ea4;
+
+  /* Border radius */
+  --radius-lg: 0.5rem;
+  --radius-md: calc(0.5rem - 2px);
+  --radius-sm: calc(0.5rem - 4px);
+}
+
+@media (prefers-color-scheme: dark) {
+  @theme {
+    /* Dark Mode - BudgetSense Brand Colors */
+    --color-background: #032236;
+    --color-foreground: #e0e4e2;
+
+    /* Supporting colors for dark mode */
+    --color-card: #032236;
+    --color-card-foreground: #e0e4e2;
+    --color-popover: #054160;
+    --color-popover-foreground: #e0e4e2;
+    --color-primary: #e0e4e2;
+    --color-primary-foreground: #032236;
+    --color-secondary: #0a5580;
+    --color-secondary-foreground: #e0e4e2;
+    --color-muted: #0a5580;
+    --color-muted-foreground: #a0b4b2;
+    --color-accent: #0a5580;
+    --color-accent-foreground: #e0e4e2;
+    --color-destructive: #ef4444;
+    --color-destructive-foreground: #e0e4e2;
+    --color-border: #0a5580;
+    --color-input: #0a5580;
+    --color-ring: #e0e4e2;
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-feature-settings: "rlig" 1, "calt" 1;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+
+  h1 {
+    font-size: 2.25rem;
+    line-height: 2.5rem;
+  }
+
+  h2 {
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+  }
+
+  h3 {
+    font-size: 1.5rem;
+    line-height: 2rem;
+  }
+
+  p {
+    line-height: 1.75rem;
+  }
+
+  @media (min-width: 768px) {
+    h1 {
+      font-size: 3rem;
+      line-height: 1;
+    }
+
+    h2 {
+      font-size: 2.25rem;
+      line-height: 2.5rem;
+    }
+
+    h3 {
+      font-size: 1.875rem;
+      line-height: 2.25rem;
+    }
+  }
+}
+
+@layer utilities {
+  .container-custom {
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 80rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .container-custom {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container-custom {
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+  }
+
+  .smooth-transition {
+    transition-property: all;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 200ms;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
